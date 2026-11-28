@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+### Changed
+
+### Fixed
+
+## [1.0.0] - 2026-11-28
+
+### Added
+
 - Add the `ubuntu-24-04-template` module. It is a Packer `proxmox-iso` template (`hashicorp/proxmox` plugin `1.1.8`) that builds an Ubuntu 24.04 VM template on Proxmox: it boots the Ubuntu 20.04 ISO and upgrades the release twice, then installs Docker, Ansible and Terraform, adds the PAM users and the automation CA, and locks down sshd. Its files are the same as in the earlier pre-release tag `ubuntu-24-04-template/v1.0.0-rc1`
 - Release the whole repository by hand with the Jenkins `releaseConfigurablePipeline()`. A release is the tag `X.Y.Z` and the released `CHANGELOG.md`. A build uses `modules/<module>/` from the release tag ([DEVSECOPS-219](https://raulstechtips.atlassian.net/browse/DEVSECOPS-219))
 
@@ -16,6 +24,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Remove the GitHub Actions `release.yml` workflow, which made the tag `<module>/v<version>` on a module-only commit and a GitHub Release. GitHub Actions still runs `ci.yml` on pull requests and on `main` ([DEVSECOPS-219](https://raulstechtips.atlassian.net/browse/DEVSECOPS-219))
 
-### Fixed
-
-[Unreleased]: https://github.com/raulstechtips/proxmox-packer-modules/commits/main
+[Unreleased]: https://github.com/raulstechtips/proxmox-packer-modules/compare/1.0.0...HEAD
+[1.0.0]: https://github.com/raulstechtips/proxmox-packer-modules/releases/tag/1.0.0
