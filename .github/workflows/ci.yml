@@ -89,14 +89,14 @@ jobs:
           shopt -s nullglob
           for D in modules/*/; do
             M=$(basename "$D")
-            # The release tag holds only modules/$M/, so check a copy that holds only that folder.
+            # A build uses only modules/$M/ from the release tag, so check a copy that holds only that folder.
             COPY="$RUNNER_TEMP/release/$M"
             mkdir -p "$COPY"
             git archive HEAD "modules/$M" | tar -x -C "$COPY"
             if (cd "$COPY/modules/$M" && packer init . >/dev/null && packer validate .); then
               echo "modules/$M: OK"
             else
-              echo "::error file=modules/$M::packer validate failed on a copy that holds only modules/$M/, the same files as its release tag."
+              echo "::error file=modules/$M::packer validate failed on a copy that holds only modules/$M/, the same files that a build uses."
               FAIL=1
             fi
           done
