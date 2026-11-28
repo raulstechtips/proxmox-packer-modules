@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add the optional `storage_pool` variable to `ubuntu-24-04-template`, default `local-lvm`. It is the Proxmox storage ID for the template disk and the cloud-init drive, which were fixed to `local-lvm` before. Var files that do not set it build the same template as before. The ISO storage (`iso_storage_pool = "local"`) does not change ([DEVSECOPS-78](https://raulstechtips.atlassian.net/browse/DEVSECOPS-78))
+
 ### Changed
 
 ### Fixed
