@@ -35,6 +35,12 @@ variable "proxmox_node" {
   type = string
 }
 
+variable "storage_pool" {
+  type        = string
+  default     = "local-lvm"
+  description = "Proxmox storage ID for the template disk and the cloud-init drive."
+}
+
 variable "proxmox_iso_file" {
   type = string
 }
@@ -112,7 +118,7 @@ source "proxmox-iso" "vm-template" {
   disks {
     disk_size    = "20G"
     format       = "raw"
-    storage_pool = "local-lvm"
+    storage_pool = var.storage_pool
     // storage_pool_type = "lvmthin"
     type = "virtio"
   }
@@ -132,7 +138,7 @@ source "proxmox-iso" "vm-template" {
 
   # VM Cloud-Init Settings
   cloud_init              = true
-  cloud_init_storage_pool = "local-lvm"
+  cloud_init_storage_pool = var.storage_pool
 
   # PACKER Boot Commands
   boot_command = [
