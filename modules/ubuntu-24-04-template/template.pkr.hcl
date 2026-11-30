@@ -41,6 +41,12 @@ variable "storage_pool" {
   description = "Proxmox storage ID for the template disk and the cloud-init drive."
 }
 
+variable "bridge" {
+  type        = string
+  default     = "vmbr0"
+  description = "Proxmox bridge or SDN VNet name for the network card of the build VM."
+}
+
 variable "proxmox_iso_file" {
   type = string
 }
@@ -132,7 +138,7 @@ source "proxmox-iso" "vm-template" {
   # VM Network Settings
   network_adapters {
     model    = "virtio"
-    bridge   = "vmbr0"
+    bridge   = var.bridge
     firewall = "false"
   }
 
