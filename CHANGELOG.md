@@ -9,12 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Add the optional `storage_pool` variable to `ubuntu-24-04-template`, default `local-lvm`. It is the Proxmox storage ID for the template disk and the cloud-init drive, which were fixed to `local-lvm` before. Var files that do not set it build the same template as before. The ISO storage (`iso_storage_pool = "local"`) does not change ([DEVSECOPS-78](https://raulstechtips.atlassian.net/browse/DEVSECOPS-78))
-- Add the optional `bridge` variable to `ubuntu-24-04-template`, default `vmbr0`. It is the Proxmox bridge or SDN VNet name for the network card of the build VM, which was fixed to `vmbr0` before. Var files that do not set it build the same template as before ([DEVSECOPS-78](https://raulstechtips.atlassian.net/browse/DEVSECOPS-78))
-
 ### Changed
 
 ### Fixed
+
+## [1.1.0] - 2026-11-30
+
+### Added
+
+- Add the optional `storage_pool` variable to `ubuntu-24-04-template`, default `local-lvm`. It is the Proxmox storage ID for the template disk and the cloud-init drive, which were fixed to `local-lvm` before. Var files that do not set it build the same template as before. The ISO storage (`iso_storage_pool = "local"`) does not change ([DEVSECOPS-78](https://raulstechtips.atlassian.net/browse/DEVSECOPS-78))
+- Add the optional `bridge` variable to `ubuntu-24-04-template`, default `vmbr0`. It is the Proxmox bridge or SDN VNet name for the network card of the build VM, which was fixed to `vmbr0` before. Var files that do not set it build the same template as before ([DEVSECOPS-78](https://raulstechtips.atlassian.net/browse/DEVSECOPS-78))
 
 ## [1.0.0] - 2026-11-28
 
@@ -27,5 +31,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Remove the GitHub Actions `release.yml` workflow, which made the tag `<module>/v<version>` on a module-only commit and a GitHub Release. GitHub Actions still runs `ci.yml` on pull requests and on `main` ([DEVSECOPS-219](https://raulstechtips.atlassian.net/browse/DEVSECOPS-219))
 
-[Unreleased]: https://github.com/raulstechtips/proxmox-packer-modules/compare/1.0.0...HEAD
+[Unreleased]: https://github.com/raulstechtips/proxmox-packer-modules/compare/1.1.0...HEAD
+[1.1.0]: https://github.com/raulstechtips/proxmox-packer-modules/compare/1.0.0...1.1.0
 [1.0.0]: https://github.com/raulstechtips/proxmox-packer-modules/releases/tag/1.0.0
