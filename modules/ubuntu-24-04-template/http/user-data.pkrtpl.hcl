@@ -7,6 +7,17 @@ autoinstall:
   updates: security
   apt:
     disable_suites: [security]
+  # critical: true keeps the DHCP address and route when the installer
+  # applies this config. Without it, the route can be gone for a short time
+  # when the installer configures apt, and the install then uses only the ISO.
+  network:
+    version: 2
+    ethernets:
+      all-en:
+        match:
+          name: "en*"
+        dhcp4: true
+        critical: true
   ssh:
     install-server: true
     allow-pw: false

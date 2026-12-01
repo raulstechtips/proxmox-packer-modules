@@ -13,6 +13,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Keep the DHCP address and route of the build VM while the Ubuntu installer applies its network config, with an autoinstall `network` section (`dhcp4: true`, `critical: true`) for all `en*` interfaces. Before, the installer could see no default route at the moment it configured apt, then installed from the ISO only and failed with `Unable to locate package qemu-guest-agent`. This happened on a network where the DHCP answer takes about 180 ms ([DEVSECOPS-151](https://raulstechtips.atlassian.net/browse/DEVSECOPS-151))
+
 ## [1.1.0] - 2026-11-30
 
 ### Added
