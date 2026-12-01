@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+## [1.1.1] - 2026-12-01
+
+### Fixed
+
 - Keep the DHCP address and route of the build VM while the Ubuntu installer applies its network config, with an autoinstall `network` section (`dhcp4: true`, `critical: true`) for all `en*` interfaces. Before, the installer could see no default route at the moment it configured apt, then installed from the ISO only and failed with `Unable to locate package qemu-guest-agent`. This happened on a network where the DHCP answer takes about 180 ms ([DEVSECOPS-151](https://raulstechtips.atlassian.net/browse/DEVSECOPS-151))
 
 ## [1.1.0] - 2026-11-30
@@ -33,6 +37,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Remove the GitHub Actions `release.yml` workflow, which made the tag `<module>/v<version>` on a module-only commit and a GitHub Release. GitHub Actions still runs `ci.yml` on pull requests and on `main` ([DEVSECOPS-219](https://raulstechtips.atlassian.net/browse/DEVSECOPS-219))
 
-[Unreleased]: https://github.com/raulstechtips/proxmox-packer-modules/compare/1.1.0...HEAD
+[Unreleased]: https://github.com/raulstechtips/proxmox-packer-modules/compare/1.1.1...HEAD
+[1.1.1]: https://github.com/raulstechtips/proxmox-packer-modules/compare/1.1.0...1.1.1
 [1.1.0]: https://github.com/raulstechtips/proxmox-packer-modules/compare/1.0.0...1.1.0
 [1.0.0]: https://github.com/raulstechtips/proxmox-packer-modules/releases/tag/1.0.0
