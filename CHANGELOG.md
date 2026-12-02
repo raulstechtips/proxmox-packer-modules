@@ -9,7 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Add the `k3s-node-template` module for the K3s node VMs. It installs Ubuntu 24.04 directly from the 24.04 live-server ISO with a GRUB boot command, so there is no release upgrade. It installs all updates, adds the PAM users and the automation CA from `shared/`, turns off ufw as K3s recommends, and locks down sshd. It does not install Docker, Ansible or Terraform. Its user-data keeps the security suite on and installs only `qemu-guest-agent` and `sudo` ([DEVSECOPS-74](https://raulstechtips.atlassian.net/browse/DEVSECOPS-74))
+
 ### Changed
+
+- Move the files that more than one template needs into `shared/`: `shared/cloud-init/99-pve.cfg`, `shared/pam-users/pam_users.sh`, `shared/automation-ca/automation_ca.sh` and `shared/sshd-lockdown/sshd_lockdown.sh`. `ubuntu-24-04-template` uses them from there. The files and the template that it builds do not change. The CI validate step now checks a copy with `modules/<module>/` and `shared/` ([DEVSECOPS-74](https://raulstechtips.atlassian.net/browse/DEVSECOPS-74))
+- Share the autoinstall user-data: `shared/cloud-init/user-data.pkrtpl.hcl` replaces `modules/<module>/http/user-data.pkrtpl.hcl`. Each module gives its `packages` list and `disable_security_suite` in its `templatefile()` call. The user-data of `ubuntu-24-04-template` does not change (the rendered file is byte-identical) ([DEVSECOPS-74](https://raulstechtips.atlassian.net/browse/DEVSECOPS-74))
 
 ### Fixed
 

@@ -159,8 +159,10 @@ source "proxmox-iso" "vm-template" {
 
   # PACKER Autoinstall Settings
   http_content = {
-    "/user-data" = templatefile("${path.root}/http/user-data.pkrtpl.hcl", {
-      build_ssh_public_key = var.build_ssh_public_key
+    "/user-data" = templatefile("${path.root}/../../shared/cloud-init/user-data.pkrtpl.hcl", {
+      build_ssh_public_key   = var.build_ssh_public_key
+      packages               = ["qemu-guest-agent", "sudo", "net-tools", "apache2-utils", "python3-netaddr"]
+      disable_security_suite = true
     })
     "/meta-data" = ""
   }
@@ -191,7 +193,7 @@ build {
 
   # Provisioning the VM Template for Cloud-Init Integration in Proxmox #2
   provisioner "file" {
-    source      = "files/99-pve.cfg"
+    source      = "${path.root}/../../shared/cloud-init/99-pve.cfg"
     destination = "/tmp/99-pve.cfg"
   }
 
@@ -288,12 +290,12 @@ build {
   }
 
   provisioner "file" {
-    source      = "files/scripts/pam_users.sh"
+    source      = "${path.root}/../../shared/pam-users/pam_users.sh"
     destination = "/tmp/pam_users.sh"
   }
 
   provisioner "file" {
-    source      = "files/scripts/automation_ca.sh"
+    source      = "${path.root}/../../shared/automation-ca/automation_ca.sh"
     destination = "/tmp/automation_ca.sh"
   }
 
@@ -303,7 +305,7 @@ build {
   }
 
   provisioner "file" {
-    source      = "files/scripts/sshd_lockdown.sh"
+    source      = "${path.root}/../../shared/sshd-lockdown/sshd_lockdown.sh"
     destination = "/tmp/sshd_lockdown.sh"
   }
 

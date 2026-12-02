@@ -12,17 +12,28 @@ CHANGELOG.md       the changes of each release
 modules/
   ubuntu-24-04-template/
     template.pkr.hcl
-    http/          cloud-init user-data
-    files/         files and scripts that the build copies to the VM
+    files/         files and scripts that only this module copies to the VM
+  k3s-node-template/
+    template.pkr.hcl   Ubuntu 24.04 from the 24.04 ISO, for K3s nodes
+    files/         ufw_off.sh
+shared/            files and scripts that more than one module copies to the VM
+  cloud-init/      user-data.pkrtpl.hcl, the autoinstall user-data; 99-pve.cfg,
+                   the cloud-init data sources for Proxmox
+  pam-users/       pam_users.sh, the Infisical PAM users and their sudo rule
+  automation-ca/   automation_ca.sh, the CA that signs the automation certificates
+  sshd-lockdown/   sshd_lockdown.sh, the sshd settings (certificates only)
 ```
 
-One folder is one module.
+One folder under `modules/` is one module. One folder under `shared/` holds
+one shared part. A module uses a shared part with a path from its own folder,
+for example `"${path.root}/../../shared/pam-users/pam_users.sh"`. Change a
+shared part only when the change is correct for every module that uses it.
 
 ## Versions and releases
 
 The repository has one version, `X.Y.Z`. A release tags the whole repository,
 so one release can hold changes to more than one module. A build checks out the
-release tag and uses `modules/<module>/`.
+release tag and uses `modules/<module>/` and `shared/`.
 
 `CHANGELOG.md` records each change and the reason for it. Add your entry under
 `## [Unreleased]` in the same pull request as the change, in `### Added`,
@@ -53,4 +64,5 @@ No new tag of that form is made.
 `ci.yml` runs in GitHub Actions on each pull request and each merge into
 `main`: `packer fmt`, a check for IP addresses, private keys and UUIDs,
 actionlint and shellcheck, and `packer validate` for each module with fake
-values.
+values. The validate step uses a copy that holds only `modules/<module>/` and
+`shared/`, the same files that a build uses.

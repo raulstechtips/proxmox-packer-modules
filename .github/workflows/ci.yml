@@ -57,7 +57,7 @@ jobs:
           echo "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  $RUNNER_TEMP/actionlint.tar.gz" | sha256sum -c -
           tar -xzf "$RUNNER_TEMP/actionlint.tar.gz" -C "$RUNNER_TEMP" actionlint
           "$RUNNER_TEMP/actionlint"
-          git ls-files -z 'modules/*.sh' | xargs -0 -r shellcheck -S warning
+          git ls-files -z 'modules/*.sh' 'shared/*.sh' | xargs -0 -r shellcheck -S warning
           echo "Workflows and scripts: no findings."
 
       - name: Validate each module
@@ -89,14 +89,14 @@ jobs:
           shopt -s nullglob
           for D in modules/*/; do
             M=$(basename "$D")
-            # A build uses only modules/$M/ from the release tag, so check a copy that holds only that folder.
+            # A build uses only modules/$M/ and shared/ from the release tag, so check a copy that holds only these folders.
             COPY="$RUNNER_TEMP/release/$M"
             mkdir -p "$COPY"
-            git archive HEAD "modules/$M" | tar -x -C "$COPY"
+            git archive HEAD "modules/$M" shared | tar -x -C "$COPY"
             if (cd "$COPY/modules/$M" && packer init . >/dev/null && packer validate .); then
               echo "modules/$M: OK"
             else
-              echo "::error file=modules/$M::packer validate failed on a copy that holds only modules/$M/, the same files that a build uses."
+              echo "::error file=modules/$M::packer validate failed on a copy that holds only modules/$M/ and shared/, the same files that a build uses."
               FAIL=1
             fi
           done

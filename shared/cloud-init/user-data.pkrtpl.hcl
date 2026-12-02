@@ -5,8 +5,10 @@ autoinstall:
   keyboard:
     layout: us
   updates: security
+%{ if disable_security_suite ~}
   apt:
     disable_suites: [security]
+%{ endif ~}
   # critical: true keeps the DHCP address and route when the installer
   # applies this config. Without it, the route can be gone for a short time
   # when the installer configures apt, and the install then uses only the ISO.
@@ -25,11 +27,9 @@ autoinstall:
     ssh_quiet_keygen: true
     allow_public_ssh_keys: true
   packages:
-    - qemu-guest-agent
-    - sudo
-    - net-tools
-    - apache2-utils
-    - python3-netaddr
+%{ for package in packages ~}
+    - ${package}
+%{ endfor ~}
   storage:
     layout:
       name: direct
