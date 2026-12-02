@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Move the files that more than one template needs into `shared/`: `shared/cloud-init/99-pve.cfg`, `shared/pam-users/pam_users.sh`, `shared/automation-ca/automation_ca.sh` and `shared/sshd-lockdown/sshd_lockdown.sh`. `ubuntu-24-04-template` uses them from there. The files and the template that it builds do not change. The CI validate step now checks a copy with `modules/<module>/` and `shared/` ([DEVSECOPS-74](https://raulstechtips.atlassian.net/browse/DEVSECOPS-74))
+
 ### Fixed
 
 ## [1.1.1] - 2026-12-01
