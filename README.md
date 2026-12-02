@@ -12,14 +12,13 @@ CHANGELOG.md       the changes of each release
 modules/
   ubuntu-24-04-template/
     template.pkr.hcl
-    http/          cloud-init user-data
     files/         files and scripts that only this module copies to the VM
   k3s-node-template/
     template.pkr.hcl   Ubuntu 24.04 from the 24.04 ISO, for K3s nodes
-    http/          cloud-init user-data
     files/         ufw_off.sh
 shared/            files and scripts that more than one module copies to the VM
-  cloud-init/      99-pve.cfg, the cloud-init data sources for Proxmox
+  cloud-init/      user-data.pkrtpl.hcl, the autoinstall user-data; 99-pve.cfg,
+                   the cloud-init data sources for Proxmox
   pam-users/       pam_users.sh, the Infisical PAM users and their sudo rule
   automation-ca/   automation_ca.sh, the CA that signs the automation certificates
   sshd-lockdown/   sshd_lockdown.sh, the sshd settings (certificates only)

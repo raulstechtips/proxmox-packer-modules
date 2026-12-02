@@ -147,8 +147,10 @@ source "proxmox-iso" "vm-template" {
   boot_wait = "10s"
 
   http_content = {
-    "/user-data" = templatefile("${path.root}/http/user-data.pkrtpl.hcl", {
-      build_ssh_public_key = var.build_ssh_public_key
+    "/user-data" = templatefile("${path.root}/../../shared/cloud-init/user-data.pkrtpl.hcl", {
+      build_ssh_public_key   = var.build_ssh_public_key
+      packages               = ["qemu-guest-agent", "sudo"]
+      disable_security_suite = false
     })
     "/meta-data" = ""
   }

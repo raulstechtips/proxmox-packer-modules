@@ -159,8 +159,10 @@ source "proxmox-iso" "vm-template" {
 
   # PACKER Autoinstall Settings
   http_content = {
-    "/user-data" = templatefile("${path.root}/http/user-data.pkrtpl.hcl", {
-      build_ssh_public_key = var.build_ssh_public_key
+    "/user-data" = templatefile("${path.root}/../../shared/cloud-init/user-data.pkrtpl.hcl", {
+      build_ssh_public_key   = var.build_ssh_public_key
+      packages               = ["qemu-guest-agent", "sudo", "net-tools", "apache2-utils", "python3-netaddr"]
+      disable_security_suite = true
     })
     "/meta-data" = ""
   }
